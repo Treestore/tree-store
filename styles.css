@@ -1,0 +1,185 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ===== TUYẾT RƠI ===== */
+.snowflake {
+    position: fixed;
+    top: -50px;
+    color: #fff;
+    font-size: 1.5em;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1000;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ===== HEADER ===== */
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #00c3ff, #ffff00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: glow 2s ease-in-out infinite alternate, float 4s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px #00c3ff, 0 0 40px #00c3ff; }
+    to { text-shadow: 0 0 40px #ffff00, 0 0 60px #ffff00; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+.slogan {
+    font-size: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1.5s forwards 1s;
+}
+
+.btn-explore {
+    margin-top: 40px;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.4s;
+    animation: pulse 2s infinite;
+}
+
+.btn-explore:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 30px rgba(255, 0, 204, 0.7);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 204, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(255, 0, 204, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 204, 0); }
+}
+
+/* ===== ABOUT ===== */
+.about {
+    padding: 100px 10%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.about h2 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1s forwards 0.5s;
+}
+
+.about p {
+    font-size: 1.3rem;
+    line-height: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeInUp 1s forwards 0.8s;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== PRODUCTS – TRANG TRÍ ĐỈNH CAO ===== */
+.products {
+    padding: 100px 5%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5), #000);
+    position: relative;
+}
+
+.products h2 {
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 80px;
+    opacity: 0;
+    animation: fadeInUp 1s forwards;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+    perspective: 1200px; /* 3D effect */
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    transform: translateY(100px) rotateX(-15deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.product-card.show {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+.product-card:hover {
+    transform: translateY(-25px) scale(1.05) rotateX(5deg);
+    box-shadow: 0 30px 60px rgba(0, 255, 255, 0.5), 
+                0 0 40px rgba(0, 255, 255, 0.3);
+    z-index: 10;
+}
+
+/* Badge (HOT, NEW, SALE) */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center
